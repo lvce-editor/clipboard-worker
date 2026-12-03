@@ -5,11 +5,9 @@ import * as PlatformType from '../PlatformType/PlatformType.ts'
 const clipboardProcessEnabled = true
 
 export const initializeSharedProcess = async (platform: number): Promise<void> => {
-  if (platform === PlatformType.Web) {
+  if (!clipboardProcessEnabled || platform === PlatformType.Web) {
     return
   }
-  if (clipboardProcessEnabled) {
-    const rpc = await createClipBoardProcessRpc(platform)
-    ClipBoardProcess.set(rpc)
-  }
+  const rpc = await createClipBoardProcessRpc(platform)
+  ClipBoardProcess.set(rpc)
 }

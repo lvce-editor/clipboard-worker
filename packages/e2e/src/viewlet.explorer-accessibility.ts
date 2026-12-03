@@ -7,4 +7,6 @@ export const test: Test = async ({ FileSystem }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.mkdir(`${tmpDir}/languages`)
   await FileSystem.mkdir(`${tmpDir}/sample-folder`)
+  await FileSystem.shouldHaveFolder(`${tmpDir}/languages`)
+  await FileSystem.shouldHaveFolder(`${tmpDir}/sample-folder`)
 }
