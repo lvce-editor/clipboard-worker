@@ -25,7 +25,7 @@ test('should write and read text', () => {
 test('should write and read files', () => {
   const testFiles = ['/path/to/file1.txt', '/path/to/file2.txt']
   MemoryClipBoardState.writeFiles(testFiles)
-  expect(MemoryClipBoardState.readFiles()).toEqual(testFiles)
+  expect(MemoryClipBoardState.readFiles()).toStrictEqual(testFiles)
 })
 
 test('should write and read image', () => {
@@ -36,6 +36,6 @@ test('should write and read image', () => {
 
 test('should handle empty text and files', () => {
   expect(MemoryClipBoardState.readText()).toBe('')
-  expect(MemoryClipBoardState.readFiles()).toEqual([])
+  expect(MemoryClipBoardState.readFiles()).toStrictEqual([])
   expect(MemoryClipBoardState.readImage()).toBeUndefined()
 })
