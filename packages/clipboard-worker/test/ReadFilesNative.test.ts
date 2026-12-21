@@ -18,7 +18,7 @@ test('should read native files successfully', async () => {
 
   const result = await ReadFilesNative.readNativeFiles()
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     files: mockUris,
     type: 'copy',
   })
